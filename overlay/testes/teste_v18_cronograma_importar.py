@@ -147,7 +147,7 @@ if hasattr(_tm, "tzset"):
     def local_de(tz, filtros, quando):
         os.environ["TZ"] = tz; _tm.tzset()
         return cr.proximas(D, dict({"series": ["S2"]}, **filtros), quando, 1)[0]["inicio"], cr.fuso_txt(cr.filtros_validos(filtros), quando)
-    q = dt.datetime(2026, 11, 17, 12, 0, tzinfo=U)
+    q = dt.datetime.strptime(T0, "%Y-%m-%d").replace(hour=12, tzinfo=U)      # 1.8.4: mesma semana dos dados sinteticos (T0); antes era uma data fixa que vencia
     ini_sp, txt_sp = local_de("America/Sao_Paulo", {}, q); confere(ini_sp.hour == 8 and ini_sp.minute == 45 and txt_sp == "UTC-03:00", f"fuso do Windows = Brasilia (-3): 11:45 UTC vira 08:45 ({ini_sp}, {txt_sp})")
     ini_t, txt_t = local_de("Asia/Tokyo", {}, q); confere(ini_t.hour == 20 and txt_t == "UTC+09:00", f"fuso do Windows = Toquio (+9) ({ini_t}, {txt_t})")
     os.environ["TZ"] = "Europe/London"; _tm.tzset()
