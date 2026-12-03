@@ -215,6 +215,17 @@ Entrega estritamente corretiva: nenhuma funcao nova; telemetria, Coach (calculo)
 - Robustez: dados incompletos ou invalidos (inclusive NaN, infinito e numeros fora do alcance) nao encerram o overlay no desenho do Coach e das Curvas; aparecem como "--" e ficam registrados no log.
 - Calculos do Coach, FOV, Danos, Cronograma, Classificacao, configuracoes dos usuarios e atualizador LMU inalterados.
 
+### Telas novas
+![Coach com a barra de distancia ate a freada](https://raw.githubusercontent.com/wolfxracing/wolfxracing-overlay-iracing/v1.8.4/docs/imagens/overlay_coach.png)
+
+![Curvas com a analise da ultima curva](https://raw.githubusercontent.com/wolfxracing/wolfxracing-overlay-iracing/v1.8.4/docs/imagens/overlay_curvas.png)
+
+![Setores em cartoes](https://raw.githubusercontent.com/wolfxracing/wolfxracing-overlay-iracing/v1.8.4/docs/imagens/overlay_setores.png)
+
+### Como atualizar
+- Baixe `wolfxracing-overlay-iracing-v1.8.4.zip` (ou `WolfxRacing_iRacing_v1.8.4_EXE.zip`), confira o SHA-256 em `SHA256_v1.8.4.txt` e substitua a pasta `overlay/`, preservando `config*.json`, `recordes_pessoais.json`, `referencias/` e os demais arquivos pessoais (lista no manual).
+- Suas configuracoes sao mantidas; a barra do Coach e a analise das Curvas entram desligadas para quem ja usava o overlay (ligue na Central).
+
 ### O que foi validado de fato
 - GitHub Actions, Windows Server 2025, Python 3.12, PySide6/Qt 6.12, codigo da build bf: Windows nativo 65/65 suites e Windows offscreen (com as fontes do Windows) 65/65 suites com codigo de saida 0. O workflow de publicacao roda de novo a suite obrigatoria no commit exato da tag antes de publicar.
 - PC de desenvolvimento (Windows 11, Qt nativo): 65/65 suites.
