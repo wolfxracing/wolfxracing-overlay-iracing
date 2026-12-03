@@ -139,7 +139,17 @@ if SEM_REAL:   # build az: sem o cronograma real, o servico le uma copia dos dad
 sv = ov_v18.Servico(o.Path(PASTA_CRON))
 cfg["cronograma_ativo"] = True
 cfg["cronograma_filtros"] = {"series": [sc["serie"]], "antecedencia_min": 600}
-r = sv.montar({}, {}, cfg, 100.0)
+class _RelogioFixo(dt.datetime):          # 1.8.4: o Servico usa o relogio real; os dados sinteticos sao da semana de 17/11/2026 (sem isto o teste vencia depois dela)
+    @classmethod
+    def now(cls, tz=None):
+        base = dt.datetime(2026, 11, 17, 12, 0, tzinfo=U)
+        return base.astimezone(tz) if tz else base.replace(tzinfo=None)
+_dt_orig = ov_v18._dt
+ov_v18._dt = type("_dt_fixo", (), {"datetime": _RelogioFixo, "timezone": dt.timezone, "timedelta": dt.timedelta, "date": dt.date})
+try:
+    r = sv.montar({}, {}, cfg, 100.0)
+finally:
+    ov_v18._dt = _dt_orig
 confere(r["calendario_fonte"] == "cronograma iRacing" and r["calendario"] and r["calendario_alerta"] is not None, "Servico monta o calendario pelo cronograma e sinaliza alerta")
 cfg["cronograma_filtros"] = {}
 sv._cron_t = -1e9; r = sv.montar({}, {}, cfg, 200.0)

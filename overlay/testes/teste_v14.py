@@ -149,7 +149,7 @@ def alfa_total(janela):
 
 
 j = o.JanelaCurvas(dict(cfg)); j.show()
-assert j.size().width() == 360 and j.size().height() == 252
+assert j.size().width() == 360 and j.size().height() == 362          # 1.8.4: +110 da analise da curva
 casos = {"sem dados": dict(o.Telemetria._vazio(), conectado=True, curvas=None),
          "aprendendo": dict(o.Telemetria._vazio(), conectado=True, curvas={"estado": "aprendendo", "voltas_validas": 0, "n": 0,
                                                                           "ultima": None, "lista": [], "volta_anterior": None}),
